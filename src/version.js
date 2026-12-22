@@ -1,6 +1,11 @@
 // Única fonte do histórico. A cada mudança: bloco novo no topo e mesma versão no package.json.
 export const CHANGELOG = [
   {
+    version: '1.2.0',
+    date: '22/12/2026',
+    changes: ["Ícone novo, no mesmo estilo do Finanças."],
+  },
+  {
     version: '1.1.0',
     date: '22/12/2026',
     changes: [
