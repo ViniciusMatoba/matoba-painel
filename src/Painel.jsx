@@ -76,9 +76,15 @@ export default function Painel({ resumos, carregando, erro, onSair }) {
               <Cabecalho app="financas" titulo="Finanças" Icone={Wallet} atualizadoEm={resumos.financas?.atualizadoEm} />
               {!financas ? semResumo('Finanças') : (
                 <>
-                  <div className="destaque">
-                    <span className="fraco">{financas.saldo < 0 ? 'Hoje a conta precisa de' : 'Saldo previsto para hoje'}</span>
-                    <strong className={financas.saldo < 0 ? 'negativo' : ''}>{financas.saldo === null ? 'Abra o Finanças' : v(Math.abs(financas.saldo))}</strong>
+                  <div className="saldos">
+                    <div>
+                      <span className="fraco">{financas.saldo < 0 ? 'Hoje a conta precisa de' : 'Saldo na conta'}</span>
+                      <strong className={financas.saldo < 0 ? 'negativo' : ''}>{financas.saldo === null ? 'Abra o Finanças' : v(Math.abs(financas.saldo))}</strong>
+                    </div>
+                    <div>
+                      <span className="fraco">Saldo investido</span>
+                      <strong className="investido">{v(financas.investido)}</strong>
+                    </div>
                   </div>
                   <div className="numeros">
                     <div><span>{financas.menor?.saldo < 0 ? 'A conta vai precisar de' : 'Menor saldo em 30 dias'}</span><strong className={financas.menor?.saldo < 0 ? 'negativo' : ''}>{financas.menor ? v(Math.abs(financas.menor.saldo)) : '—'}</strong>{financas.menor && <span>em {diaMes(financas.menor.data)}</span>}</div>

@@ -1,6 +1,11 @@
 // Única fonte do histórico. A cada mudança: bloco novo no topo e mesma versão no package.json.
 export const CHANGELOG = [
   {
+    version: '1.3.0',
+    date: '22/12/2026',
+    changes: ["Finanças mostra o saldo na conta e o saldo investido.","Tela de entrada ao abrir o app, como no Finanças."],
+  },
+  {
     version: '1.2.0',
     date: '22/12/2026',
     changes: ["Ícone novo, no mesmo estilo do Finanças."],
