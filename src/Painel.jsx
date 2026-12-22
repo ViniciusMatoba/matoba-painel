@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Check, ChevronRight, Dumbbell, Eye, EyeOff, LogOut, TriangleAlert, Wallet } from 'lucide-react';
 import Marca from './Marca.jsx';
 import Versao from './Versao.jsx';
+import Instalar from './Instalar.jsx';
 import { avisos, diaMes, duracao, hoje, idadeEmDias, lerFinancas, lerFit, reais } from './calculos';
 
 const APPS = {
@@ -60,6 +61,7 @@ export default function Painel({ resumos, carregando, erro, onSair }) {
       </header>
 
       <main>
+        <Instalar />
         {erro && <p className="aviso" role="alert">{erro}</p>}
         {carregando ? <p className="fraco">Carregando...</p> : (
           <>

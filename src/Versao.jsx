@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { RefreshCw } from 'lucide-react';
 import { APP_VERSION, APP_VERSION_DATE, CHANGELOG } from './version';
-import { versaoPublicada, aplicarAtualizacao } from './atualizacao';
+import { versaoPublicada, aplicarAtualizacao, atualizarSozinho } from './atualizacao';
 
 const SITUACAO = {
   vendo: 'Verificando...',
@@ -59,12 +59,19 @@ export default function Versao() {
     }
   };
 
-  // Confere ao abrir, ao voltar para o app e a cada 10 minutos.
+  // Dá um tempo para o service worker atualizar; se não atualizar, força.
+  useEffect(() => {
+    if (!temNova) return undefined;
+    const espera = setTimeout(() => atualizarSozinho(publicada.versao), 8000);
+    return () => clearTimeout(espera);
+  }, [temNova, publicada.versao]);
+
+  // Confere ao abrir, ao voltar para o app e a cada minuto.
   useEffect(() => {
     const conferir = () => { if (document.visibilityState === 'visible') verificar(); };
     conferir();
     document.addEventListener('visibilitychange', conferir);
-    const relogio = setInterval(conferir, 10 * 60 * 1000);
+    const relogio = setInterval(conferir, 60 * 1000);
     return () => { document.removeEventListener('visibilitychange', conferir); clearInterval(relogio); };
   }, []);
 

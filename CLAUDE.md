@@ -22,4 +22,5 @@ patch = correção; minor = função nova; major = mudança grande ou incompatí
 - Não recalcular aqui regra de saldo/orçamento: mudar no app de origem.
 - App novo no painel = ele grava o próprio resumo e ganha um cartão em `src/Painel.jsx`.
 - Regras do banco ficam só no Finanças (`firestore.rules`). Não criar `firebase.json` aqui.
-- Manter `skipWaiting` + faixa "Atualizar".
+- Instalação (`src/Instalar.jsx`) e atualização automática (`src/atualizacao.js`) iguais às do Fit: mudar
+  nos dois. Não deixar o service worker em espera.

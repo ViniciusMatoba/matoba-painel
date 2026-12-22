@@ -198,3 +198,11 @@ footer { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 .atencao .item.grave { border-left: 3px solid #EF4444; }
 .dia b { background: var(--campo); }
 .dia.feito b { background: var(--degrade); color: #fff; }
+
+.instalar { flex-shrink: 0; margin-bottom: 12px; }
+.entrada .instalar { margin: -12px 0; }
+.passos { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.atualizando { position: fixed; inset: 0; z-index: 99; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--bg); }
+.atualizando i { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--borda); border-top-color: var(--primaria); animation: girar 0.8s linear infinite; }
+.atualizando span { color: var(--fraco); font-size: 14px; }
+@keyframes girar { to { transform: rotate(360deg); } }
